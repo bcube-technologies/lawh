@@ -1,18 +1,25 @@
 ---
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/amiri-quran/index.css';
+import '@fontsource/eb-garamond/latin-400-italic.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { siteDescription } from '../config/site';
+
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const siteUrl = Astro.site?.origin || 'https://lawh.bcube.tech';
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-
 const {
-  title = "Lawh - Shazam for Quran | Instant Quran Verse Recognition & Translation",
-  description = "Identify any Quran verse instantly with Lawh. Like Shazam for Quran — hear a recitation, tap to recognize, and get Arabic text, transliteration, and English translation. Works with all 7 recitation styles. Free Quran recognition app."
+  title = 'Lawh - Shazam for Quran | Verse Recognition & Word Search',
+  description = siteDescription,
+  noindex = false,
 } = Astro.props;
 
-const ogImage = `${siteUrl}/images/screenshots/app-screenshot-4.png`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/images/og-image.png', Astro.site).href;
 ---
 
 <!doctype html>
@@ -20,16 +27,19 @@ const ogImage = `${siteUrl}/images/screenshots/app-screenshot-4.png`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="Quran, Quran app, Shazam for Quran, Quran verse recognition, Quran translation, Quran transliteration, identify Quran verse, Quran recitation, Quran audio recognition, lawh al mahfuz, Islamic app, Quran search, Taraweeh, Ramadan, Quran memorization, Quran identifier" />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#F5F0E4" />
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lawh: Discover the Quran, one verse at a time." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Lawh" />
@@ -40,32 +50,9 @@ const ogImage = `${siteUrl}/images/screenshots/app-screenshot-4.png`;
     <meta name="twitter:image" content={ogImage} />
     <meta name="application-name" content="Lawh" />
     <meta name="apple-mobile-web-app-title" content="Lawh" />
-    <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Lawh",
-      "description": "Instant Quran verse recognition app. Like Shazam for Quran — hear a recitation, tap to recognize, and get Arabic text, transliteration, and translation.",
-      "applicationCategory": "ReligionApplication",
-      "operatingSystem": "iOS, Android",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "url": siteUrl,
-      "image": ogImage,
-      "author": {
-        "@type": "Organization",
-        "name": "Lawh"
-      }
-    })} />
+    <slot name="head" />
   </head>
-  <body class="bg-background text-text font-sans antialiased">
+  <body class="bg-background font-sans text-text antialiased">
     <slot />
   </body>
 </html>
-
-<style>
-  @import '../styles/global.css';
-</style>

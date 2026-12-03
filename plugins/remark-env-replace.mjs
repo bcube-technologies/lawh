@@ -2,8 +2,8 @@ import { visit } from 'unist-util-visit';
 
 function getReplacements() {
   return {
-    '{{CONTACT_EMAIL}}': process.env.PUBLIC_CONTACT_EMAIL || 'hello@lawh.app',
-    '{{SITE_URL}}': (process.env.SITE_URL || 'https://lawh.bcube.tech').replace(/\/$/, ''),
+    '{{CONTACT_EMAIL}}': process.env.PUBLIC_CONTACT_EMAIL || 'lawh@bcube.tech',
+    '{{SITE_URL}}': (process.env.SITE_URL || 'https://uselawh.com').replace(/\/$/, ''),
   };
 }
 

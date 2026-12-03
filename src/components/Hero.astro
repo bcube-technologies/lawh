@@ -1,49 +1,53 @@
 ---
+import { ayatAlKursiOpening, dunya } from '../data/quran';
 import AppStoreButtons from './AppStoreButtons.astro';
 ---
 
-<section id="home" class="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden bg-primary-dark">
-  <div class="max-w-6xl mx-auto px-4">
-    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-      <div class="flex-1 text-center lg:text-left">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-          Heard a Qur’an verse you can’t place? Lawh finds it instantly.
-        </h1>
+<section class="mx-auto flex max-w-[1264px] flex-col gap-14 overflow-x-clip px-5 pb-24 pt-12 sm:px-8 lg:flex-row lg:items-center lg:overflow-visible lg:pt-[72px]">
+  <div class="flex min-w-0 flex-1 flex-col gap-[22px]">
+    <h1 class="text-[clamp(40px,5vw,64px)] font-bold leading-[1.05] tracking-[-0.02em] text-primary">Discover the Quran, one verse at a time.</h1>
+    <p class="max-w-[500px] text-[19px] leading-[29px] text-muted">Hear a verse, find it in seconds. Then search, compare and explore every word.</p>
+    <div class="mt-1.5"><AppStoreButtons /></div>
+    <a href="#how" class="-my-2.5 self-start py-2.5 text-[15px] font-medium text-primary underline hover:text-forest">See how it works →</a>
+  </div>
 
-        <p class="mt-6 text-lg md:text-xl text-white/70 max-w-xl mx-auto lg:mx-0">
-          Tap record. Get the surah, Arabic text, and translation in seconds.
-        </p>
-
-        <div class="mt-8 flex justify-center lg:justify-start">
-          <AppStoreButtons variant="light" />
-        </div>
+  <div class="flex min-w-0 flex-1 justify-center lg:px-6">
+    <div class="panel">
+      <div class="phone">
+        <img
+          src="/images/home/recording-720.webp"
+          srcset="/images/home/recording-360.webp 360w, /images/home/recording-720.webp 720w"
+          sizes="(min-width: 701px) 224px, 240px"
+          width="720"
+          height="1415"
+          alt="Lawh listening to a recitation, with the record timer running"
+          fetchpriority="high"
+          class="block size-full rounded-[28px] object-cover object-top"
+        />
       </div>
 
-      <div class="flex-1 relative">
-        <div class="relative max-w-[250px] md:max-w-[280px] mx-auto">
-          <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-[3rem] blur-3xl -z-10"></div>
-          <div class="relative">
-            <img
-              src="/images/screenshots/app-screenshot-1.png"
-              alt="Lawh app home screen"
-              class="rounded-[2rem] shadow-2xl w-full hero-image hero-image-1"
-            />
-            <img
-              src="/images/screenshots/app-screenshot-2.png"
-              alt="Lawh app recording in progress"
-              class="rounded-[2rem] shadow-2xl w-full hero-image hero-image-2 absolute inset-0"
-            />
-            <img
-              src="/images/screenshots/app-screenshot-3.png"
-              alt="Lawh app showing identified verse result"
-              class="rounded-[2rem] shadow-2xl w-full hero-image hero-image-3 absolute inset-0"
-            />
-            <img
-              src="/images/screenshots/app-screenshot-4.png"
-              alt="Lawh app showing full chapter with Arabic text, transliteration, and translation"
-              class="rounded-[2rem] shadow-2xl w-full hero-image hero-image-4 absolute inset-0"
-            />
-          </div>
+      <div class="float-card verse-card">
+        <div class="flex items-center justify-between gap-2.5">
+          <span class="flex flex-col gap-0.5">
+            <span class="text-sm font-semibold text-forest">Al-Baqarah <span lang="ar" dir="rtl" class="font-arabic font-normal">البقرة</span></span>
+            <span class="text-xs text-muted">Surah 2 · Ayah 255</span>
+          </span>
+          <span class="whitespace-nowrap rounded-full bg-sage px-2.5 py-[3px] text-[11px] font-semibold text-primary">High confidence</span>
+        </div>
+        <p lang="ar" dir="rtl" class="font-arabic text-[22px] leading-[1.9] text-text">{ayatAlKursiOpening}</p>
+        <p class="border-l-2 border-gold pl-2.5 text-[13px] italic leading-[19px] text-muted">Allahu la ilaha illa huwa al-Hayyul-Qayyum</p>
+        <span class="text-xs font-medium text-primary">Tap to read chapter →</span>
+      </div>
+
+      <div class="float-card word-card">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-bronze">Word search</span>
+        <p lang="ar" dir="rtl" class="font-arabic text-[30px] leading-[1.5] text-forest">{dunya}</p>
+        <span class="text-[13px] text-muted"><b class="text-forest">115</b> occurrences · <b class="text-forest">40</b> surahs</span>
+        <div class="mt-0.5 flex flex-col gap-1" aria-hidden="true">
+          <span class="h-1 w-full rounded bg-primary"></span>
+          <span class="h-1 w-[82%] rounded bg-primary"></span>
+          <span class="h-1 w-[64%] rounded bg-gold"></span>
+          <span class="h-1 w-[52%] rounded bg-gold"></span>
         </div>
       </div>
     </div>
@@ -51,30 +55,74 @@ import AppStoreButtons from './AppStoreButtons.astro';
 </section>
 
 <style>
-  .hero-image {
-    animation: fadeFour 12s infinite;
-    opacity: 0;
+  .panel {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 560 / 660;
+    border-radius: 32px;
+    background: var(--color-forest);
   }
 
-  .hero-image-1 {
-    animation-delay: 0s;
+  .phone {
+    position: absolute;
+    left: 33%;
+    top: 8%;
+    width: 40%;
+    aspect-ratio: 9 / 19.5;
+    padding: 6px;
+    border-radius: 34px;
+    background: #000;
+    box-shadow: 0 0 0 1.5px var(--color-gold), 0 30px 60px rgb(0 0 0 / 0.45);
   }
 
-  .hero-image-2 {
-    animation-delay: 3s;
+  .float-card {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--color-surface);
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.35);
   }
 
-  .hero-image-3 {
-    animation-delay: 6s;
+  .verse-card {
+    left: -6%;
+    top: 38%;
+    width: 56%;
+    gap: 10px;
+    border: 1px solid var(--color-gold);
   }
 
-  .hero-image-4 {
-    animation-delay: 9s;
+  .word-card {
+    right: -6%;
+    bottom: 7%;
+    width: 46%;
+    gap: 8px;
   }
 
-  @keyframes fadeFour {
-    0%, 4% { opacity: 0; }
-    8%, 21% { opacity: 1; }
-    25%, 100% { opacity: 0; }
+  /* Phones: stack the cards so neither ever covers the verse. */
+  @media (max-width: 700px) {
+    .panel {
+      display: flex;
+      aspect-ratio: auto;
+      flex-direction: column;
+      gap: 16px;
+      padding: 32px 16px 24px;
+    }
+
+    .phone {
+      position: static;
+      width: 58%;
+      max-width: 240px;
+      margin: 0 auto -90px;
+    }
+
+    .verse-card,
+    .word-card {
+      position: relative;
+      inset: auto;
+      width: 100%;
+    }
   }
 </style>

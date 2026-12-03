@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import remarkEnvReplace from './plugins/remark-env-replace.mjs';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://lawh.bcube.tech',
+  site: process.env.SITE_URL || 'https://uselawh.com',
   vite: {
     plugins: [tailwindcss()]
   },

@@ -1,0 +1,28 @@
+---
+import VideoPlayer from './VideoPlayer.astro';
+---
+
+<section class="px-5 py-16 sm:px-8 md:py-24">
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-14 md:flex-row md:items-center">
+    <div class="flex min-w-0 flex-col gap-[18px] md:flex-[1_1_440px]">
+      <span class="text-[13px] font-semibold uppercase tracking-[0.12em] text-bronze">Word search</span>
+      <h2 class="section-title text-primary">The Quran, ready to be explored.</h2>
+      <p class="max-w-[480px] text-lg leading-7 text-muted">Search in Arabic, English or transliteration. Find words, explore their occurrences and forms, compare ayahs and discover connections throughout the Quran.</p>
+    </div>
+    <div class="flex min-w-0 justify-center md:flex-[1_1_340px]">
+      {/* Pass `video` here once the word-search recording is ready; the play button then appears. */}
+      <VideoPlayer
+        poster={{
+          src: '/images/home/word-search-720.webp',
+          srcset: '/images/home/word-search-360.webp 360w, /images/home/word-search-720.webp 720w',
+          sizes: '340px',
+          width: 720,
+          height: 1481,
+        }}
+        alt="Lawh word search results for mercy, showing 28 occurrences in 17 surahs"
+        tone="green"
+        class="max-w-[340px] rounded-3xl shadow-[0_12px_32px_rgba(10,40,28,0.12)]"
+      />
+    </div>
+  </div>
+</section>

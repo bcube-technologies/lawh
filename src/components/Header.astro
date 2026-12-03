@@ -1,81 +1,62 @@
 ---
 const navLinks = [
   { href: '#features', label: 'Features' },
-  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#how', label: 'How it works' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#faq', label: 'FAQ' },
 ];
+const downloadClass =
+  'inline-flex h-11 items-center rounded-full bg-primary px-5 font-semibold text-cream no-underline transition-colors hover:bg-forest';
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
-  <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-    <a href="/" class="flex items-center">
-      <img src="/logos/logo-full-horizontal.svg" alt="Lawh" class="h-8" />
+<header class="border-b border-line bg-background">
+  <nav aria-label="Main" class="relative mx-auto flex max-w-[1264px] items-center justify-between gap-4 px-5 py-5 sm:px-8">
+    <a href="/" aria-label="Lawh home">
+      <img src="/logos/logo-full-horizontal.svg" alt="Lawh" width="176" height="44" class="block h-11 w-auto" />
     </a>
 
-    <ul class="hidden md:flex items-center gap-8 list-none">
-      {navLinks.map(link => (
-        <li>
-          <a href={link.href} data-nav-link={link.href.slice(1)} class="nav-link text-text-muted hover:text-primary transition-colors no-underline">
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-
-    <button id="mobile-menu-btn" class="md:hidden p-2 text-text" aria-label="Toggle menu">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
+    <button
+      id="menu-button"
+      type="button"
+      class="inline-flex size-11 items-center justify-center rounded-full text-primary md:hidden"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="main-menu"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
     </button>
-  </nav>
 
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
-    <ul class="px-4 py-4 space-y-4 list-none">
-      {navLinks.map(link => (
+    <ul
+      id="main-menu"
+      class="absolute inset-x-0 top-full z-20 hidden flex-col gap-1 border-y border-line bg-background px-5 py-4 text-[15px] data-open:flex sm:px-8 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:p-0"
+    >
+      {navLinks.map((link) => (
         <li>
-          <a href={link.href} data-nav-link={link.href.slice(1)} class="nav-link block text-text-muted hover:text-primary transition-colors no-underline">
-            {link.label}
-          </a>
+          <a href={link.href} class="block py-2.5 text-muted no-underline transition-colors hover:text-forest">{link.label}</a>
         </li>
       ))}
+      <li class="mt-2 md:mt-0"><a href="#download" class={downloadClass}>Download</a></li>
     </ul>
-  </div>
+  </nav>
 </header>
 
-<style>
-  .nav-link.active {
-    color: var(--color-primary);
-    font-weight: 500;
-  }
-</style>
-
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => {
-    menu?.classList.toggle('hidden');
+  const button = document.getElementById('menu-button');
+  const menu = document.getElementById('main-menu');
+
+  const setOpen = (open: boolean) => {
+    menu?.toggleAttribute('data-open', open);
+    button?.setAttribute('aria-expanded', String(open));
+  };
+
+  button?.addEventListener('click', () => setOpen(!menu?.hasAttribute('data-open')));
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) setOpen(false);
   });
-
-  document.querySelectorAll('#mobile-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-      menu?.classList.add('hidden');
-    });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.hasAttribute('data-open')) {
+      setOpen(false);
+      button?.focus();
+    }
   });
-
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('[data-nav-link]');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(link => link.classList.remove('active'));
-        document.querySelectorAll(`[data-nav-link="${entry.target.id}"]`).forEach(link => {
-          link.classList.add('active');
-        });
-      }
-    });
-  }, { rootMargin: '-50% 0px -50% 0px' });
-
-  sections.forEach(section => observer.observe(section));
 </script>

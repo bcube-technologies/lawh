@@ -1,47 +1,45 @@
 ---
+import Flourish from './Flourish.astro';
+
 const features = [
   {
-    icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" /><circle cx="18" cy="5" r="3" fill="#0D7377" stroke="none" /></svg>`,
-    title: 'Instant Recognition',
-    description: 'Connect with verses instantly.'
+    icon: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    label: 'Taraweeh & Tahajjud',
+    title: 'Identify any verse',
+    description: 'Recite or play a recording, or follow the imam. Lawh finds the verse and brings up its text and translation.',
   },
   {
-    icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>`,
-    title: 'Real-time flow',
-    description: 'Follow recitations as they happen.'
+    icon: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
+    label: 'Reflection',
+    title: 'Search every word',
+    description: 'Search in Arabic, English or transliteration, even with part of a word. See where it appears and the forms it takes.',
   },
   {
-    icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>`,
-    title: 'Effortless search',
-    description: 'Find any Surah or verse with a tap.'
+    icon: '<rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/>',
+    label: 'Memorization',
+    title: 'Compare ayahs',
+    description: 'Put two similar ayahs side by side and see exactly where their words differ.',
   },
   {
-    icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" /></svg>`,
-    title: 'Read and share',
-    description: 'Access beautiful text and inspire others.'
+    icon: '<path d="M6 3.5h12v17l-6-4-6 4z"/>',
+    label: 'Everyday',
+    title: 'Save and share',
+    description: 'Read with transliteration and translation. Save the verses you want to return to and share them.',
   },
-  {
-    icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>`,
-    title: 'Stay present',
-    description: 'Minimize distractions and focus on the meaning.'
-  }
 ];
 ---
 
-<section id="features" class="py-16 md:py-24 bg-background-alt">
-  <div class="max-w-6xl mx-auto px-4">
-    <h2 class="text-3xl md:text-4xl font-bold text-text text-center">
-      Helping your Iman grow in more ways than one.
-    </h2>
-
-    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-      {features.map(feature => (
-        <div class="flex flex-col items-center text-center p-4">
-          <div class="text-text/70">
-            <Fragment set:html={feature.icon} />
-          </div>
-          <h3 class="mt-3 text-base font-semibold text-text">{feature.title}</h3>
-          <p class="mt-1 text-sm text-text-muted">{feature.description}</p>
+<section id="features" class="bg-surface px-5 py-16 sm:px-8 md:py-24">
+  <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-3.5">
+    <h2 class="section-title text-center text-primary">More ways to stay with the Quran.</h2>
+    <Flourish />
+    <div class="mt-7 grid w-full grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
+      {features.map((feature) => (
+        <div class="flex flex-col gap-2.5 rounded-2xl bg-background p-7">
+          <svg class="text-bronze" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={feature.icon} />
+          <span class="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-bronze">{feature.label}</span>
+          <h3 class="text-[19px] font-semibold text-forest">{feature.title}</h3>
+          <p class="text-[15px] leading-[23px] text-muted">{feature.description}</p>
         </div>
       ))}
     </div>

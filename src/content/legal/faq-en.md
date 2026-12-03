@@ -1,5 +1,3 @@
-# Frequently Asked Questions (FAQ)
-
 **Lawh - Quran Verse Identification App**
 
 **Last Updated:** February 26, 2026

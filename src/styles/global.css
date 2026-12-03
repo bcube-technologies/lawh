@@ -1,28 +1,82 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@theme {
-  --color-primary: #0D7377;
-  --color-primary-light: #14919B;
-  --color-primary-dark: #095557;
-  --color-secondary: #D4AF37;
-  --color-secondary-light: #E5C766;
-  --color-background: #FAFAF8;
-  --color-background-alt: #F5F5F3;
-  --color-text: #1A1A1A;
-  --color-text-muted: #677284;
+/* Arial resized to Inter's metrics, so the swap doesn't shift the layout. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+  /* Text only: arrows and ticks come from the system font. */
+  unicode-range: U+0000-00FF, U+2010-2027;
+}
 
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+@theme {
+  /* Brand */
+  --color-primary: #4A5D3A;
+  --color-primary-light: #6B7F58;
+  --color-primary-dark: #0A281C;
+  --color-forest: #0A281C;
+  --color-gold: #D4B87A;
+  --color-secondary: #D4B87A;
+  --color-bronze: #7D6A38;
+
+  /* Surfaces */
+  --color-background: #F5F0E4;
+  --color-background-alt: #E9E2D1;
+  --color-surface: #FBF8F1;
+  --color-line: #E4DDCC;
+  --color-sage: #E6EADB;
+
+  /* Text */
+  --color-text: #1A1A1A;
+  --color-text-muted: #5C6352;
+  --color-muted: #5C6352;
+  --color-cream: #F5F0E4;
+  --color-mist: #C8CDBE;
+
+  --font-sans: 'Inter Variable', 'Inter Fallback', system-ui, sans-serif;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-arabic: 'Amiri Quran', 'Noto Naskh Arabic', serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
+
+  :focus-visible {
+    outline: 3px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+
+  .bg-forest :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
+  .section-title {
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
   .legal-prose {
     --tw-prose-headings: var(--color-primary-dark);
     --tw-prose-links: var(--color-primary);

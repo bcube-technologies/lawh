@@ -1,58 +1,20 @@
 ---
-const faqs = [
-  {
-    question: 'What is Lawh exactly?',
-    answer: "Lawh is an instant Quran audio recognition app designed to make reflection effortless. Each verse is recognized instantly, displayed in Arabic, transliteration, and translation, and works across all 7 recitation styles."
-  },
-  {
-    question: 'How do I get access?',
-    answer: "Just download or open the app. It's fully available to everyone."
-  },
-  {
-    question: 'Is it really free?',
-    answer: "Yes. Lawh offers a free version with 1 search per day. For unlimited access and additional features, you can upgrade to Premium."
-  },
-  {
-    question: 'Do I need to worry about recitation style or dialect?',
-    answer: "Not at all. Lawh recognizes all 7 Quranic recitation dialects, so intonation or tribal variation never gets in the way of your reflection."
-  },
-  {
-    question: 'Is there a Shazam for Quran?',
-    answer: "Yes — that's exactly what Lawh is. Just tap record while a Quran recitation is playing, and Lawh instantly identifies the verse, showing you the Arabic text, transliteration, and English translation."
-  },
-  {
-    question: 'Does Lawh provide Quran translation and transliteration?',
-    answer: "Yes. Every recognized verse is displayed with the original Arabic text, a phonetic transliteration, and an English translation so you can follow along and understand the meaning."
-  },
-  {
-    question: 'Can I use Lawh during Taraweeh and Ramadan prayers?',
-    answer: "Absolutely. Lawh is designed for moments like Taraweeh and Tahajjud prayers during Ramadan, helping you follow along with the imam's recitation in real time."
-  },
-  {
-    question: 'Can I give feedback or help shape it?',
-    answer: "Absolutely. Feedback is optional. You can quietly explore, or share thoughts and suggestions. We read every message."
-  }
-];
+import { faqs } from '../data/faqs';
+import Flourish from './Flourish.astro';
 ---
 
-<section id="faq" class="py-16 md:py-24 bg-white">
-  <div class="max-w-3xl mx-auto px-4">
-    <h2 class="text-3xl md:text-4xl font-bold text-text text-center">
-      Your guide to using Lawh with ease
-    </h2>
-
-    <div class="mt-12 space-y-4">
+<section id="faq" class="bg-surface px-5 py-16 sm:px-8 md:py-24">
+  <div class="mx-auto flex max-w-[820px] flex-col items-center gap-3.5">
+    <h2 class="section-title text-center text-primary">Questions, answered.</h2>
+    <Flourish />
+    <div class="mt-6 flex w-full flex-col gap-2.5">
       {faqs.map((faq, index) => (
-        <details class="group bg-background rounded-xl">
-          <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
-            <span class="font-medium text-text">{faq.question}</span>
-            <svg class="w-5 h-5 text-text-muted transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
+        <details open={index === 0} class="group rounded-[14px] bg-background">
+          <summary class="flex cursor-pointer list-none justify-between gap-4 px-6 py-5 text-[17px] font-semibold text-forest [&::-webkit-details-marker]:hidden">
+            {faq.question}
+            <span class="text-bronze transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
-          <div class="px-6 pb-6 text-text-muted">
-            {faq.answer}
-          </div>
+          <p class="-mt-2 px-6 pb-5 text-[15px] leading-6 text-muted">{faq.answer}</p>
         </details>
       ))}
     </div>

@@ -1,0 +1,59 @@
+---
+interface Props {
+  /** Poster image, with its intrinsic size. */
+  poster: { src: string; srcset?: string; sizes?: string; width: number; height: number };
+  alt: string;
+  /** Without a video the poster shows on its own, with no play button. */
+  video?: string;
+  tone?: 'gold' | 'green';
+  class?: string;
+}
+
+const { poster, alt, video, tone = 'gold', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['relative w-full overflow-hidden border-[1.5px] border-gold', className]}
+  data-video-player={video ? '' : undefined}
+>
+  <img {...poster} alt={alt} loading="lazy" decoding="async" class="block h-auto w-full" />
+  {video && (
+    <Fragment>
+      <video src={video} preload="none" playsinline controls hidden aria-label={alt} class="absolute inset-0 size-full bg-forest"></video>
+      <button
+        type="button"
+        aria-label="Play video"
+        class:list={[
+          'absolute left-1/2 top-1/2 flex size-[72px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-105',
+          tone === 'gold' ? 'bg-gold text-forest' : 'bg-primary text-cream',
+        ]}
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+      </button>
+    </Fragment>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll('[data-video-player]').forEach((player) => {
+    const button = player.querySelector('button');
+    const video = player.querySelector('video');
+    if (!button || !video) return;
+
+    button.addEventListener('click', () => {
+      video.hidden = false;
+      button.hidden = true;
+      video.focus();
+      // If playback is refused, the native controls are still there to start it.
+      video.play().catch(() => {});
+    });
+
+    video.addEventListener('ended', () => {
+      if (document.fullscreenElement) return;
+      const hadFocus = document.activeElement === video;
+      video.hidden = true;
+      button.hidden = false;
+      if (hadFocus) button.focus();
+    });
+  });
+</script>

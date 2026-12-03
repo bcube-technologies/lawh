@@ -1,81 +1,61 @@
 ---
-const dailyLimit = import.meta.env.PUBLIC_FREE_DAILY_LIMIT || '1';
-const monthlyLimit = import.meta.env.PUBLIC_FREE_MONTHLY_LIMIT || '3';
-const monthlyPrice = import.meta.env.PUBLIC_MONTHLY_PRICE || '1';
-const yearlyPrice = import.meta.env.PUBLIC_YEARLY_PRICE || '10';
-const iosUrl = import.meta.env.PUBLIC_IOS_APP_URL || '#';
+import { freeAudioSummary, freeWordSummary, monthlyPrice, yearlyPrice } from '../config/site';
+import Flourish from './Flourish.astro';
 
 const plans = [
   {
     name: 'Free',
     price: '$0',
-    period: '',
-    features: [`${dailyLimit} ${dailyLimit === '1' ? 'search' : 'searches'} per day`, `${monthlyLimit} searches per month`, 'Ads supported'],
-    highlighted: false
+    features: [freeAudioSummary, freeWordSummary, 'Supported by ads'],
   },
   {
     name: 'Monthly',
     price: `$${monthlyPrice}`,
-    period: '/month',
-    features: ['Unlimited searches', 'Ad-free experience', 'All features included'],
-    highlighted: false
+    period: '/ month',
+    features: ['Unlimited audio and word searches', 'No ads', 'Every feature'],
   },
   {
     name: 'Yearly',
     price: `$${yearlyPrice}`,
-    period: '/year',
-    features: ['Unlimited searches', 'Ad-free experience', '2 months free'],
-    highlighted: true,
-    badge: 'Best Value'
-  }
+    period: '/ year',
+    features: ['Unlimited audio and word searches', 'No ads', 'Two months free'],
+    badge: 'Best value',
+  },
 ];
 ---
 
-<section id="pricing" class="py-16 md:py-24 bg-background-alt">
-  <div class="max-w-6xl mx-auto px-4">
-    <h2 class="text-3xl md:text-4xl font-bold text-text text-center">
-      Choose Your Plan
-    </h2>
-
-    <p class="mt-4 text-text-muted text-center max-w-2xl mx-auto">
-      Start free, upgrade when you're ready. Every plan gives you instant verse recognition.
-    </p>
-
-    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-      {plans.map(plan => (
-        <div class={`relative bg-white p-8 rounded-2xl ${plan.highlighted ? 'ring-2 ring-primary shadow-lg' : 'shadow-sm'}`}>
+<section id="pricing" class="px-5 py-16 sm:px-8 md:py-24">
+  <div class="mx-auto flex max-w-[1100px] flex-col items-center gap-3.5">
+    <h2 class="section-title text-center text-primary">Choose your plan</h2>
+    <Flourish />
+    <p class="text-center text-[17px] text-muted">Start free. Upgrade when you're ready.</p>
+    <div class="mt-9 grid w-full grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-6">
+      {plans.map((plan) => (
+        <div
+          class:list={[
+            'relative flex flex-col gap-4 rounded-2xl border-2 bg-surface px-7 py-8',
+            plan.badge ? 'border-primary shadow-[0_12px_32px_rgba(10,40,28,0.12)]' : 'border-transparent',
+          ]}
+        >
           {plan.badge && (
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-sm font-medium px-4 py-1 rounded-full">
-              {plan.badge}
-            </span>
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-3.5 py-1 text-[13px] font-semibold text-forest">{plan.badge}</span>
           )}
-
-          <h3 class="text-xl font-semibold text-text">{plan.name}</h3>
-
-          <div class="mt-4">
-            <span class="text-4xl font-bold text-text">{plan.price}</span>
-            <span class="text-text-muted">{plan.period}</span>
+          <h3 class="text-lg font-semibold">{plan.name}</h3>
+          <div class="text-[40px] font-bold leading-[1.2] text-forest">
+            {plan.price}
+            {plan.period && <span class="text-base font-normal text-muted">{plan.period}</span>}
           </div>
-
-          <ul class="mt-6 space-y-3">
-            {plan.features.map(feature => (
-              <li class="flex items-center gap-3 text-text-muted">
-                <svg class="w-5 h-5 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                {feature}
-              </li>
-            ))}
+          <ul class="flex flex-col gap-2.5 text-[15px] text-muted">
+            {plan.features.map((feature) => <li><span aria-hidden="true">✓ </span>{feature}</li>)}
           </ul>
-
-          <a href={iosUrl} target="_blank" rel="noopener noreferrer"
-             class={`mt-8 block w-full py-3 rounded-xl text-center font-medium transition-colors no-underline ${
-               plan.highlighted
-                 ? 'bg-primary text-white hover:bg-white hover:text-primary hover:ring-2 hover:ring-primary'
-                 : 'bg-gray-100 text-text hover:bg-primary hover:text-white'
-             }`}>
-            Get Started
-          </a>
+          <a
+            href="#download"
+            aria-label={`Get started with the ${plan.name} plan`}
+            class:list={[
+              'mt-auto flex h-12 items-center justify-center rounded-full font-semibold no-underline transition-colors',
+              plan.badge ? 'bg-primary text-cream hover:bg-forest' : 'bg-sage text-forest hover:bg-gold',
+            ]}
+          >Get started</a>
         </div>
       ))}
     </div>
