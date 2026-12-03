@@ -1,4 +1,5 @@
 ---
+import { wordSearchVideo } from '../config/site';
 import VideoPlayer from './VideoPlayer.astro';
 ---
 
@@ -12,13 +13,14 @@ import VideoPlayer from './VideoPlayer.astro';
     <div class="flex min-w-0 justify-center md:flex-[1_1_340px]">
       <VideoPlayer
         poster={{
-          src: '/images/home/word-search-720.webp',
-          srcset: '/images/home/word-search-360.webp 360w, /images/home/word-search-720.webp 720w',
+          src: '/images/home/word-search-video-720.webp',
+          srcset: '/images/home/word-search-video-360.webp 360w, /images/home/word-search-video-720.webp 720w',
           sizes: '340px',
           width: 720,
-          height: 1481,
+          height: 1280,
         }}
-        alt="Lawh word search results for mercy, showing 28 occurrences in 17 surahs"
+        alt="Lawh product video: searching the Quran for a word and comparing ayahs"
+        video={wordSearchVideo.src}
         tone="green"
         class="max-w-[340px] rounded-3xl shadow-[0_12px_32px_rgba(10,40,28,0.12)]"
       />

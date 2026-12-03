@@ -40,3 +40,13 @@ export const howItWorksVideo = {
   uploadDate: '2026-12-03T00:00:00+00:00',
   duration: 'PT30S',
 };
+
+export const wordSearchVideo = {
+  src: '/videos/lawh-word-search.mp4',
+  poster: '/images/home/word-search-video.jpg',
+  name: 'Word search in Lawh',
+  description:
+    'A 30-second look at word search in Lawh: search a word, see how often it occurs in the Quran, refine the results and compare two ayahs.',
+  uploadDate: '2026-12-03T00:00:00+00:00',
+  duration: 'PT30S',
+};

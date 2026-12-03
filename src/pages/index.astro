@@ -18,6 +18,7 @@ import {
   iosUrl,
   monthlyPrice,
   siteDescription,
+  wordSearchVideo,
   yearlyPrice,
 } from '../config/site';
 import { faqs } from '../data/faqs';
@@ -40,6 +41,17 @@ const offer = (name: string, price: string, unitCode?: string) => ({
       referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode },
     },
   }),
+});
+
+const videoObject = (video: typeof howItWorksVideo) => ({
+  '@type': 'VideoObject',
+  name: video.name,
+  description: video.description,
+  thumbnailUrl: absolute(video.poster),
+  contentUrl: absolute(video.src),
+  uploadDate: video.uploadDate,
+  duration: video.duration,
+  publisher: { '@id': organizationId },
 });
 
 const structuredData = {
@@ -76,16 +88,8 @@ const structuredData = {
       offers: [offer('Free', '0'), offer('Monthly', monthlyPrice, 'MON'), offer('Yearly', yearlyPrice, 'ANN')],
       publisher: { '@id': organizationId },
     },
-    {
-      '@type': 'VideoObject',
-      name: howItWorksVideo.name,
-      description: howItWorksVideo.description,
-      thumbnailUrl: absolute(howItWorksVideo.poster),
-      contentUrl: absolute(howItWorksVideo.src),
-      uploadDate: howItWorksVideo.uploadDate,
-      duration: howItWorksVideo.duration,
-      publisher: { '@id': organizationId },
-    },
+    videoObject(howItWorksVideo),
+    videoObject(wordSearchVideo),
     {
       '@type': 'FAQPage',
       mainEntity: faqs.map(({ question, answer }) => ({
