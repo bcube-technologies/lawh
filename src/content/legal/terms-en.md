@@ -3,7 +3,7 @@
 Welcome to Lawh ("the App," "we," "us," or "our"). Lawh is a mobile application designed to help users identify Quranic verses through audio recognition technology.
 
 **Operator Information**
-Lawh is operated by BCube Technologies LTD ("Company", "we", "us", or "our"), the developer and operator of the Lawh application.
+Lawh is operated by Bcube Technologies LTD ("Company", "we", "us", or "our"), the developer and operator of the Lawh application.
 
 By downloading, installing, accessing, or using the Lawh application, you ("User," "you," or "your") acknowledge that you have read, understood, and agree to be bound by these Terms of Use ("Terms"). If you do not agree to these Terms, please do not use the App.
 
@@ -194,7 +194,7 @@ When you provide feedback (thumbs up/down, corrections), this data may be used t
 
 Your data is handled in accordance with our Privacy Policy, which is incorporated into these Terms by reference.
 
-Users are solely responsible for any content they share through the App. BCube Technologies LTD is not responsible for how shared content is interpreted, redistributed, or used by third parties.
+Users are solely responsible for any content they share through the App. Bcube Technologies LTD is not responsible for how shared content is interpreted, redistributed, or used by third parties.
 
 ---
 
@@ -214,7 +214,7 @@ The App may contain links to external websites or resources. We do not control a
 
 ### 8.4 App Store Disclaimer
 
-Apple Inc. and Google LLC are not responsible for the App or its content. Any claims relating to the App must be directed solely to BCube Technologies LTD and not to Apple or Google.
+Apple Inc. and Google LLC are not responsible for the App or its content. Any claims relating to the App must be directed solely to Bcube Technologies LTD and not to Apple or Google.
 
 ---
 
