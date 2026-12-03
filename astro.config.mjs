@@ -14,5 +14,5 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkEnvReplace],
   },
-  integrations: [sitemap()]
+  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/download/' })]
 });

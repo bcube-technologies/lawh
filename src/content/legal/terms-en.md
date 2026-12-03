@@ -202,7 +202,7 @@ Users are solely responsible for any content they share through the App. Bcube T
 
 ### 8.1 Service Providers
 
-The App integrates with third-party services for functionality including voice recognition, push notifications, subscription management, and advertisement delivery.
+The App integrates with third-party services for functionality including voice recognition, push notifications, subscription management, analytics, and advertisement delivery.
 
 ### 8.2 Third-Party Terms
 

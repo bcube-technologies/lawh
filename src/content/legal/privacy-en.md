@@ -1,6 +1,6 @@
 ## 1. Introduction
 
-Welcome to Lawh ("the App," "we," "us," or "our"). We are committed to protecting your privacy and being transparent about our data practices. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application.
+Welcome to Lawh ("the App," "we," "us," or "our"). We are committed to protecting your privacy and being transparent about our data practices. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application and our website.
 
 Please read this Privacy Policy carefully. By using Lawh, you consent to the data practices described in this policy. If you do not agree with our policies and practices, please do not use the App.
 
@@ -14,7 +14,7 @@ Lawh is built with privacy as a core principle:
 - **Minimal Data Collection:** We only collect data necessary to provide and improve our services
 - **No Data Selling:** We never sell your personal data to third parties
 - **Transparency:** We clearly explain what data we collect and why
-- **User Control:** You have control over optional data collection features
+- **User Control:** You have control over optional data collection features. Anonymous analytics is not optional (see Section 7.4)
 
 ---
 
@@ -25,7 +25,7 @@ Lawh is built with privacy as a core principle:
 When you use the App, we automatically collect:
 
 **Device Information:**
-- Device unique identifier (UUID) — a randomly generated identifier assigned to your installation of the App. This identifier is not linked to your name, email, or other personal identity and is used solely to enable core functionality such as search history, subscription management, and analytics. This identifier may reset if the App is reinstalled or if device settings are reset.
+- Device unique identifier (UUID) — a randomly generated identifier assigned to your installation of the App. This identifier is not linked to your name, email, or other personal identity and is used solely to enable core functionality such as search history, subscription management, and our own usage statistics. It is not sent to our analytics provider, PostHog. This identifier may reset if the App is reinstalled or if device settings are reset.
 - Device type (iOS or Android)
 - App version
 
@@ -33,6 +33,7 @@ When you use the App, we automatically collect:
 - Number of searches performed (daily and monthly counts)
 - Search timestamps
 - Session information (when you open and use the App)
+- Anonymous app analytics: when the App is installed, updated, opened or moved to the background, which screens you open and which features you use (for example, that a search was completed, a recitation was played, a verse was bookmarked or shared, or a usage limit was reached), with the App version and device and network information (such as device model, operating system, screen size, connection type, language and time zone). This data is anonymous: it is not linked to your identity. It carries a random ID that our analytics provider, PostHog, creates for each installation. We do not link that ID to your device identifier, search history, subscription or any other record we hold, and we do not use it to track you across other apps or websites. It does not include the words you search for, your audio or its transcription, your location coordinates, or which surah or ayah you read. It cannot be switched off in the App (see Section 7.4).
 
 **Technical Data:**
 - Processing times for search requests
@@ -65,17 +66,21 @@ With your explicit permission, we may collect:
 
 You can deny or revoke location permission at any time through your device settings. The App functions fully without precise location data. Note that approximate location derived from your IP address is collected automatically and is described in Section 3.1.
 
-### 3.4 Information We Do NOT Collect
+### 3.4 Information Collected on Our Website
+
+When you visit our website or open our download link, we collect the pages viewed, the buttons used, the referring website, campaign tags, and browser and device information. Section 12.2 explains how.
+
+### 3.5 Information We Do NOT Collect
 
 We want to be clear about what we do NOT collect:
 
-- Names or personal identifiers
+- Names, or identifiers such as government ID numbers
 - Email addresses
 - Phone numbers
 - Passwords or login credentials
 - Contacts or address book data
 - Photos or media files (except audio you submit for search)
-- Browsing history
+- Browsing history on other websites or apps
 - Financial information (handled by Apple/Google)
 - Biometric data
 
@@ -114,7 +119,9 @@ We use collected information for the following purposes:
 
 - Understand how users interact with the App
 - Identify popular features and areas for improvement
-- Track aggregate usage statistics (non-personally identifiable)
+- Track aggregate usage statistics
+- Measure app and website use with anonymous analytics that are not linked to your other Lawh records
+- Understand which websites, campaigns and links lead people to download the App
 
 ---
 
@@ -133,6 +140,7 @@ We work with trusted third-party service providers who assist in operating our A
 | RevenueCat | Subscription management | Device ID, subscription status |
 | Google AdMob | Advertisement delivery (free tier) | Device ID, ad interaction data |
 | ipinfo.io | Approximate location lookup | IP address |
+| PostHog (United States) | App and website analytics | App: anonymous app activity with a random installation ID, device and app information. Website: pages viewed, buttons used, referring website, campaign tags, browser and device information. Your IP address is received with each request but is not kept with analytics events. |
 
 These providers are contractually obligated to protect your data and use it only for the services they provide to us.
 
@@ -171,7 +179,8 @@ We may share information for other purposes with your explicit consent.
 | Search history | Duration of App usage |
 | Audio recordings | Processed immediately, not stored |
 | Subscription data | Duration of subscription + legal requirements |
-| Analytics data | Aggregated and anonymized over time |
+| Usage data linked to your device identifier | As long as you use the App, or until you ask us to delete it |
+| Anonymous app and website analytics (PostHog) | The retention period of our PostHog plan |
 
 ### 6.3 Security Measures
 
@@ -205,13 +214,14 @@ Depending on your location, you may have the following rights:
 ### 7.3 Deletion
 
 - To delete your data, uninstall the App or contact us at {{CONTACT_EMAIL}}
-- Uninstalling the App will stop further data collection but may not immediately remove data already stored on our servers. Upon request, we will delete or anonymize associated data within a reasonable timeframe unless retention is required by law.
+- Uninstalling the App will stop further data collection but may not immediately remove data already stored on our servers. Upon request, we will delete or anonymize associated data within a reasonable timeframe unless retention is required by law. This does not cover anonymous analytics, which we cannot connect to you (see Section 7.4).
 
 ### 7.4 Opt-Out
 
 - Disable push notifications through device settings
 - Deny or revoke precise (GPS) location permissions
 - Opt out of personalized ads (see Section 10)
+- Anonymous app analytics cannot be switched off in the App. Because it is not linked to you, we cannot find, export or delete one person's analytics data. If you have questions or objections, contact us at {{CONTACT_EMAIL}}
 
 ### 7.5 Withdraw Consent
 
@@ -236,8 +246,8 @@ Lawh is designed to be suitable for a general audience, including younger users.
 ### 8.2 Data Collection for Children
 
 We collect minimal data and do not require personal accounts. Our data practices are designed to be safe for all ages:
-- No collection of names, emails, or personal identifiers
-- Device-based identification only
+- No collection of names, emails, or contact details
+- Identification by randomly generated device and user IDs only
 - No social features or user-generated content sharing
 
 ### 8.3 Parental Supervision
@@ -321,7 +331,9 @@ As a mobile application, Lawh does not use traditional web cookies. However, we 
 
 ### 12.2 Website
 
-Our website may use cookies for analytics and functionality. Cookie preferences can be managed through your browser settings.
+Our website analytics is anonymous. It does not use cookies or browser storage, and we do not use it to track you across other websites. We use PostHog in a cookieless mode to count visits, and to see which pages, referring websites and campaigns people come from. PostHog uses your IP address and browser information on its servers to create a privacy-preserving hash for counting visitors.
+
+When you open our download link, we record the type of device, the button or campaign that led you there, the referring website and your approximate location (derived from your IP address), and then send you to the right app store. The store link includes the campaign details so that Apple and Google can report on them.
 
 Lawh does not perform cross-app tracking of users across unrelated applications or websites.
 

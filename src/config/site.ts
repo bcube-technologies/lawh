@@ -3,6 +3,16 @@ const env = import.meta.env;
 export const iosUrl = env.PUBLIC_IOS_APP_URL || 'https://apps.apple.com/us/app/lawh/id6761894751';
 export const androidUrl =
   env.PUBLIC_ANDROID_APP_URL || 'https://play.google.com/store/apps/details?id=com.bcube.lawh';
+// Optional. Apple's provider token, from an App Store Connect campaign link.
+export const iosProviderToken = env.PUBLIC_IOS_PROVIDER_TOKEN || '';
+
+// Analytics is off when the key is empty.
+export const posthogKey = env.PUBLIC_POSTHOG_KEY || '';
+export const posthogHost = (env.PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com').replace(/\/+$/, '');
+
+/** `placement` says which button was used. Keep it to lowercase letters and underscores. */
+export const downloadPath = (placement: string) => `/download?placement=${placement}`;
+
 export const contactEmail = env.PUBLIC_CONTACT_EMAIL || 'lawh@bcube.tech';
 
 // Free tier. Keep in step with lawh-backend/app/core/config.py.

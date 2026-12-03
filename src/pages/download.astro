@@ -1,0 +1,165 @@
+---
+// Not a page to look at: it picks the visitor's store, records where they came from and redirects.
+import { androidUrl, iosProviderToken, iosUrl, posthogHost, posthogKey } from '../config/site';
+
+const title = 'Download Lawh';
+const description = 'Get Lawh free on the App Store or Google Play.';
+const ogImage = new URL('/images/og-image.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline define:vars={{ androidUrl, iosProviderToken, iosUrl, posthogHost, posthogKey }}>
+      const params = new URLSearchParams(location.search);
+      const read = (key) => (params.get(key) || '').slice(0, 100);
+
+      const referrerHost = () => {
+        try {
+          const host = new URL(document.referrer).hostname;
+          return host === location.hostname ? '' : host;
+        } catch {
+          return '';
+        }
+      };
+
+      // Anyone can edit this link, so only accept values shaped like ours.
+      const matching = (value, pattern) => (pattern.test(value) ? value : '');
+      const attribution = {
+        placement: matching(read('placement'), /^[a-z_]+$/),
+        ref: matching(read('ref'), /^[a-z0-9.-]+$/i) || referrerHost(),
+      };
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+        attribution[key] = read(key);
+      }
+      for (const key of Object.keys(attribution)) {
+        if (!attribution[key]) delete attribution[key];
+      }
+
+      const userAgent = navigator.userAgent;
+      // iPadOS reports itself as a Mac, but no Mac has a touch screen.
+      const isIos =
+        /iPhone|iPad|iPod/.test(userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isMac = /Macintosh/.test(userAgent);
+      const platform = /Android/i.test(userAgent) ? 'android' : isIos ? 'ios' : isMac ? 'mac' : 'other';
+      // Every visitor goes to a store: Apple devices to the App Store, everything else to Google Play.
+      const destination = platform === 'ios' || platform === 'mac' ? 'app_store' : 'play_store';
+
+      const source = attribution.utm_source || attribution.ref || 'direct';
+
+      const storeUrl = () => {
+        if (destination === 'play_store') {
+          const url = new URL(androidUrl);
+          const referrer = new URLSearchParams({
+            utm_source: source,
+            utm_medium: attribution.utm_medium || 'website',
+          });
+          if (attribution.utm_campaign) referrer.set('utm_campaign', attribution.utm_campaign);
+          const content = attribution.utm_content || attribution.placement;
+          if (content) referrer.set('utm_content', content);
+          url.searchParams.set('referrer', referrer.toString());
+          return url.href;
+        }
+        const url = new URL(iosUrl);
+        if (iosProviderToken) {
+          const campaign = [source, attribution.utm_campaign].filter(Boolean).join('-');
+          url.searchParams.set('pt', iosProviderToken);
+          // Apple allows 30 characters.
+          url.searchParams.set('ct', campaign.replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 30));
+          url.searchParams.set('mt', '8');
+        }
+        return url.href;
+      };
+
+      const visitId = () =>
+        window.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const distinctId = visitId();
+
+      // Never awaited: the visitor must reach the store even if PostHog is slow or blocked.
+      const send = (event) => {
+        // Cubot is a phone brand, not a crawler.
+        if (!posthogKey || /bot|crawl|spider|preview/i.test(userAgent.replace(/cubot/gi, ''))) return;
+        try {
+          fetch(`${posthogHost}/i/v0/e/`, {
+            method: 'POST',
+            keepalive: true,
+            credentials: 'omit',
+            // A plain-text body avoids a CORS preflight, which could not finish before the redirect.
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({
+              api_key: posthogKey,
+              distinct_id: distinctId,
+              event,
+              properties: {
+                ...attribution,
+                destination,
+                platform,
+                $current_url: location.origin + location.pathname,
+                $process_person_profile: false,
+              },
+            }),
+          }).catch(() => {});
+        } catch {
+          // Analytics must never affect the redirect.
+        }
+      };
+
+      const open = () => {
+        send('download_link_opened');
+        // replace() keeps this page out of history, so Back does not bounce to the store again.
+        let url = destination === 'app_store' ? iosUrl : androidUrl;
+        try {
+          url = storeUrl();
+        } catch {
+          // A malformed store URL must not strand the visitor, so use it without the campaign details.
+        }
+        try {
+          location.replace(url);
+        } catch {
+          // The link below still offers a way on.
+        }
+        // Only seen when something, such as an in-app browser, blocked the redirect. Starting a redirect
+        // stops the browser parsing this page, so the body may not exist and the link is built here.
+        setTimeout(() => {
+          const link = document.createElement('a');
+          link.href = url;
+          link.textContent = destination === 'app_store' ? 'Continue to the App Store' : 'Continue to Google Play';
+          link.style.cssText = 'color:#0A281C;font:600 18px system-ui,sans-serif';
+          const body = document.createElement('body');
+          body.style.cssText = 'background:#F5F0E4;text-align:center;padding:40vh 20px 0';
+          const main = document.createElement('main');
+          const heading = document.createElement('h1');
+          heading.textContent = 'Download Lawh';
+          heading.style.cssText = 'color:#4A5D3A;font:700 32px system-ui,sans-serif;margin:0 0 16px';
+          main.append(heading, link);
+          body.append(main);
+          document.body = body;
+          document.title = 'Download Lawh';
+          link.focus();
+        }, 2500);
+      };
+
+      // A page prerendered by the browser has not been visited yet.
+      if (document.prerendering) document.addEventListener('prerenderingchange', open, { once: true });
+      else open();
+    </script>
+    <title>{title}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body style="background:#F5F0E4">
+    <noscript>
+      <main>
+        <h1>Download Lawh</h1>
+        <p><a href={iosUrl}>Download on the App Store</a></p>
+        <p><a href={androidUrl}>Get it on Google Play</a></p>
+      </main>
+    </noscript>
+  </body>
+</html>

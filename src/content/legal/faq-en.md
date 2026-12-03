@@ -175,10 +175,12 @@ When you subscribe to Premium, you immediately gain unlimited searches. Your pre
 We collect minimal data to provide our services:
 - **Device identifier** (anonymous UUID, not linked to your identity)
 - **Usage data** (search counts, session information)
+- **Anonymous usage analytics** (the screens and features used in the App, not linked to your device identifier, search history or subscription)
+- **Anonymous website analytics** (pages viewed, buttons used and where visitors come from, without cookies)
 - **Audio recordings** (processed for verse identification, not stored permanently)
 - **Feedback** (ratings and corrections you provide)
 
-We do NOT collect: names, emails, phone numbers, or other personal identifiers.
+We do NOT collect: names, emails, or phone numbers.
 
 ### Are my audio recordings stored?
 
@@ -191,7 +193,7 @@ We do not retain audio recordings.
 
 ### Does Lawh track my location?
 
-Only if you explicitly grant location permission. Location data is optional and used for:
+We derive an approximate location (city, region and country) from your IP address. Precise location is collected only if you explicitly grant location permission. It is optional and used for:
 - Regional analytics
 - Understanding user distribution
 
@@ -206,6 +208,8 @@ You can use Lawh fully without granting location access.
 To delete your data:
 1. Uninstall the Lawh app from your device
 2. Or contact us at {{CONTACT_EMAIL}} with a deletion request
+
+Anonymous analytics is not linked to you, so we cannot find or delete one person's analytics data.
 
 ### Is my data encrypted?
 

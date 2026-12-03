@@ -1,4 +1,6 @@
 ---
+import { downloadPath } from '../config/site';
+
 const navLinks = [
   { href: '#features', label: 'Features' },
   { href: '#how', label: 'How it works' },
@@ -35,7 +37,7 @@ const downloadClass =
           <a href={link.href} class="block py-2.5 text-muted no-underline transition-colors hover:text-forest">{link.label}</a>
         </li>
       ))}
-      <li class="mt-2 md:mt-0"><a href="#download" class={downloadClass}>Download</a></li>
+      <li class="mt-2 md:mt-0"><a href={downloadPath('header')} class={downloadClass}>Download</a></li>
     </ul>
   </nav>
 </header>

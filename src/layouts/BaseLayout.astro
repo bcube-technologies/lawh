@@ -4,6 +4,7 @@ import '@fontsource/amiri-quran/index.css';
 import '@fontsource/eb-garamond/latin-400-italic.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import { siteDescription } from '../config/site';
 
 interface Props {
@@ -54,5 +55,6 @@ const ogImage = new URL('/images/og-image.png', Astro.site).href;
   </head>
   <body class="bg-background font-sans text-text antialiased">
     <slot />
+    <Analytics />
   </body>
 </html>

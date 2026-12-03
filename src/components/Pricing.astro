@@ -1,5 +1,5 @@
 ---
-import { freeAudioSummary, freeWordSummary, monthlyPrice, yearlyPrice } from '../config/site';
+import { downloadPath, freeAudioSummary, freeWordSummary, monthlyPrice, yearlyPrice } from '../config/site';
 import Flourish from './Flourish.astro';
 
 const plans = [
@@ -49,7 +49,7 @@ const plans = [
             {plan.features.map((feature) => <li><span aria-hidden="true">✓ </span>{feature}</li>)}
           </ul>
           <a
-            href="#download"
+            href={downloadPath(`pricing_${plan.name.toLowerCase()}`)}
             aria-label={`Get started with the ${plan.name} plan`}
             class:list={[
               'mt-auto flex h-12 items-center justify-center rounded-full font-semibold no-underline transition-colors',

@@ -14,8 +14,8 @@ const linkClass = 'inline-flex h-14 items-center rounded-full px-7 text-base fon
     <Flourish />
     <p class="text-lg leading-7 text-mist">Lawh exists for one reason: to help you stay connected to it.</p>
     <div class="mt-2.5 flex flex-wrap justify-center gap-3">
-      <a href={iosUrl} target="_blank" rel="noopener" class:list={[linkClass, 'bg-gold text-forest hover:bg-cream']}>Download on the App Store</a>
-      <a href={androidUrl} target="_blank" rel="noopener" class:list={[linkClass, 'border-[1.5px] border-gold text-cream hover:bg-gold hover:text-forest']}>Get it on Google Play</a>
+      <a href={iosUrl} data-store="app_store" data-placement="closing" target="_blank" rel="noopener" class:list={[linkClass, 'bg-gold text-forest hover:bg-cream']}>Download on the App Store</a>
+      <a href={androidUrl} data-store="play_store" data-placement="closing" target="_blank" rel="noopener" class:list={[linkClass, 'border-[1.5px] border-gold text-cream hover:bg-gold hover:text-forest']}>Get it on Google Play</a>
     </div>
     <p class="mt-1 text-sm text-mist">Free to begin. Premium when you're ready.</p>
   </div>
