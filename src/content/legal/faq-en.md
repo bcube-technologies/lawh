@@ -1,6 +1,6 @@
 **Lawh - Quran Verse Identification App**
 
-**Last Updated:** February 26, 2026
+**Last Updated:** December 3, 2026
 
 ---
 
@@ -47,8 +47,8 @@ Lawh is available worldwide through the Apple App Store (iOS) and Google Play St
 ### Is Lawh free to use?
 
 Yes! Lawh offers a free tier with:
-- 1 search per day
-- 3 searches per month
+- 1 audio search per day, up to 3 per month
+- 5 word searches per month
 - Full access to the Quran reader
 - Ads supported
 
@@ -114,7 +114,7 @@ Longer recordings provide more context and typically yield more accurate results
 
 | Plan | Price | Benefits |
 |------|-------|----------|
-| **Free** | $0 | 1 search/day, 3 searches/month, ads shown |
+| **Free** | $0 | 1 audio search/day (up to 3/month), 5 word searches/month, ads shown |
 | **Monthly Premium** | $1/month | Unlimited searches, no ads |
 | **Yearly Premium** | $10/year | Unlimited searches, no ads (17% savings) |
 

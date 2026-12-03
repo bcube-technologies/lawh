@@ -58,10 +58,11 @@ The App uses device-based identification rather than traditional user accounts. 
 ### 4.1 Free Tier
 
 The App offers a free tier with the following limitations:
-- **1 search per day**
-- **3 searches per month**
+- **1 audio search per day**
+- **3 audio searches per month**
+- **5 word searches per month**, counted separately from audio searches
 - Advertisements will be displayed (banner ads and interstitial ads)
-- Option to watch rewarded video ads for bonus searches (maximum 1 bonus search per day)
+- Option to watch rewarded video ads for bonus audio searches (maximum 1 bonus search per day)
 
 ### 4.2 Premium Subscription
 
